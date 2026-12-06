@@ -53,6 +53,7 @@ MonoBehaviour:
   value: 0
   textBox: {fileID: 0}
   canInteract: 0
+  requirement: 2
 --- !u!212 &5109187025974925639
 SpriteRenderer:
   serializedVersion: 2

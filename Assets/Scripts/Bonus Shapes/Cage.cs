@@ -4,16 +4,25 @@ using System.Collections.Generic;
 
 public class Cage : Shape
 {
+    [SerializeField] int requirement;
     public override Vector2 UISize(bool larger)
     {
         return larger ? new(90, 75) : new(60, 50);
     }
-    public override void OnReturn(ReturnType returnType)
+    public override string MyText() => AutoTranslate.Cage(requirement.ToString());
+    protected override void HitOtherShape(Shape otherShape)
     {
-        if (returnType == ReturnType.Bomb)
+        ShapeManager.inst.ReturnShape(this, ReturnType.Done);
+        List<Type> toDrop = new();
+        CheckType(typeof(Circle));
+        CheckType(typeof(Square));
+        CheckType(typeof(Arrow));
+        void CheckType(Type type)
         {
-            List<Type> toDrop = new() {typeof(Circle), typeof(Square), typeof(Arrow)};
-            ShapeManager.inst.StartCoroutine(ShapeManager.inst.DropRandomly(toDrop, this.transform.position, 0.1f, 0.1f, false));
+            HashSet<Shape> allCopies = ShapeManager.inst.GetExistingShapes()[type.Name];
+            if (allCopies.Count >= requirement)
+                toDrop.Add(type);
         }
+        ShapeManager.inst.StartCoroutine(ShapeManager.inst.DropRandomly(toDrop, this.transform.position, 0.1f, 0.1f, false));
     }
 }

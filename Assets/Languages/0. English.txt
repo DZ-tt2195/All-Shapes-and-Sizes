@@ -1,10 +1,11 @@
 Blank	
 Designer	by Thomas Tang (DZ)
 Inspiration	Inspired by Aladdin X's Suika Game
-Last_Update	Last Updated: Oct 22 2026
+Last_Update	Last Updated: FUTURE
 Extras	Extras
 Open_Customizer	Open Customizer
 Choose_Bonuses	Choose up to $Num$ bonus shapes.
+Clear_All	Clear All
 Translator_Credit	Original Language
 Language	Language
 Sound_Credits	Sound Credits
@@ -38,10 +39,10 @@ Endless_Score	High score of $Num$ points
 No_Score	No score found.
 Bag	Create $Num1$ Cursed Circles and $Num2$ Cursed Squares. (Cursed shapes can't combine with each other.)
 BlackHole	Transforms $Num$ Circles around this into Cursed Squares. (Cursed shapes can't combine with each other.)
-Cage	When this is destroyed by a Bomb, create a Circle, Square, and Arrow.
+Cage	If there's at least $Num$ Circles, create a Circle. If there's at least $Num$ Squares, create a Square. If there's at least $Num$ Arrows, create an Arrow.
 Chest	Transforms $Num$ Squares around this into Arrows, and destroys all Circles around this.
 Egg	Transforms into a Star after you drop $Num$ more shapes, but disappears if you combine any shapes before then.
-Flashlight	When there are $Num$ shapes in the light's range, create a straight line of Circles.
+Flashlight	When there are $Num$ shapes in the light's range, create a straight line of $Num$ Circles.
 GhostStar	Combines with another Star, but disappears after you drop $Num$ more shapes.
 Skull	The next $Num$ shapes that are combined become Cursed. (Cursed shapes can't combine with each other.)
 Mirror	Curses a shape, then this becomes a Cursed copy of that shape. (Cursed shapes can't combine with each other.)
@@ -66,3 +67,5 @@ Update_5	Aug 27, 2026
 Update_5_Text	Hidden optional stuff on the title screen behind the extras button \nYou customize bonus shapes on title screen instead \nThe game will remember which shapes you chose \nChanged how high scores are saved/displayed
 Update_6	Oct 22 2026
 Update_6_Text	Added 5 more bonus shapes, and you play with 4 per game \nTweaked the numbers, frequency, art, and hitboxes of some existing shapes \nChest also destroys Circles around it \nBag makes 2 Cursed Circles and Squares instead \nDropped Snowflake and Wall \nAdded a few more sounds
+Update_7	FUTURE
+Update_7_Text	Can clear all selections in the customizer \nRemoved Bombs, changed Cage

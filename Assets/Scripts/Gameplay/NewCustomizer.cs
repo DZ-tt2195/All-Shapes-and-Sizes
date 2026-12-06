@@ -15,16 +15,20 @@ public class NewCustomizer : MonoBehaviour
         [SerializeField] Button confirmButton;
         [SerializeField] TMP_Text confirmText;
         [SerializeField] TMP_Text bonusShapes;
+        [SerializeField] Button clearButton;
+        [SerializeField] TMP_Text clearText;
 
     [Foldout("Customize", true)]
         [SerializeField] ShapeDisplay displayPrefab;
         [SerializeField] Transform storeShapes;
         List<int> currentBonusShapes = new();
+        List<ShapeDisplay> allDisplays = new();
 
     void Awake()
     {
         bonusShapes.text = AutoTranslate.Choose_Bonuses(numBonusShapes.ToString());
         confirmText.text = AutoTranslate.Confirm();
+        clearText.text = AutoTranslate.Clear_All();
         customizerText.text = AutoTranslate.Open_Customizer();
         customizerScreen.gameObject.SetActive(false);
         openCustomizer.onClick.AddListener(() =>
@@ -37,6 +41,7 @@ public class NewCustomizer : MonoBehaviour
         for (int i = 0; i<allBonuses.Count; i++)
         {
             ShapeDisplay nextDisplay = Instantiate(displayPrefab, storeShapes);
+            allDisplays.Add(nextDisplay);
             nextDisplay.AssignShape(allBonuses[i]);
             int number = i;
 
@@ -69,26 +74,28 @@ public class NewCustomizer : MonoBehaviour
             }
         }        
 
-        confirmButton.onClick.AddListener(Done);
-        void Done()
+        confirmButton.onClick.AddListener(() =>
         {
             AudioManager.instance.Menu();
             for (int i = 0; i<numBonusShapes; i++)
             {
                 if (i < currentBonusShapes.Count)
-                {
                     PrefManager.SetShape(i, currentBonusShapes[i]);
-                    Debug.Log($"saved {currentBonusShapes[i]}");
-                }
                 else
-                {
                     PrefManager.SetShape(i, -1);
-                    Debug.Log($"saved null");
-                }
             }
             PlayerPrefs.Save();
-            customizerScreen.gameObject.SetActive(false);
-        }
+            customizerScreen.gameObject.SetActive(false);            
+        });
+
+        clearButton.onClick.AddListener(() =>
+        {
+            foreach (ShapeDisplay display in allDisplays)
+                display.toggle.isOn = false;
+            for (int i = 0; i<numBonusShapes; i++)    
+                PrefManager.SetShape(i, -1);
+            PlayerPrefs.Save();                        
+        });
     }
     bool AlreadySaved(int num)
     {
