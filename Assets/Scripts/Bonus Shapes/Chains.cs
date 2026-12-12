@@ -46,7 +46,7 @@ public class Chains : Shape
         for (int i = currentCount; i<miniCircles.Count; i++)
             miniCircles[i].gameObject.SetActive(false);
     }
-    public override void OnReturn(ReturnType returnType)
+    protected override void OnReturn(ReturnType returnType)
     {
         EventManager.inst.Unsubscribe<CreatedShape>(OnNewShape);
     }

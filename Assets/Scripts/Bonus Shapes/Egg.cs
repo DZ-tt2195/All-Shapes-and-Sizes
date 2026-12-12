@@ -30,7 +30,7 @@ public class Egg : Shape
             ShapeManager.inst.ReturnShape(this, ReturnType.Penalty);            
         }
     }
-    public override void OnReturn(ReturnType returnType)
+    protected override void OnReturn(ReturnType returnType)
     {
         EventManager.inst.Unsubscribe<CreatedShape>(OnNewShape);
     }

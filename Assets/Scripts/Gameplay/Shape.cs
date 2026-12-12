@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using MyBox;
 using TMPro;
+using UnityEngine.UI;
+using System;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Shape : MonoBehaviour
 {
@@ -12,12 +14,13 @@ public class Shape : MonoBehaviour
     Rigidbody2D rb; public Rigidbody2D GetRB => rb;
     [SerializeField] protected int value;
     [SerializeField] protected TMP_Text textBox;
-    [ReadOnly] public bool canInteract;
+    public bool canInteract {get; private set;}
     float deathLineTouched = 0f;
     public bool cursed {get; private set;}
     Color originalShapeColor;
     Color originalFontColor;
     Vector3 originalSize;
+    protected Button myButton {get; private set;}
     protected Dictionary<GameObject, Shape> shapesTouchingThis = new();
     private void Awake()
     {
@@ -71,8 +74,31 @@ public class Shape : MonoBehaviour
     {
     }
     public virtual string MyText() => Translator.inst.Translate(this.name);
-#endregion
+    #endregion
 #region Gameplay
+    void Update()
+    {
+        EveryFrame();
+        if (myButton != null)
+            myButton.transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position)+ new Vector3(0, 50, 0);    
+    }
+    protected virtual void EveryFrame()
+    {
+    }
+    protected void CreateButton(string text, Action onClick)
+    {
+        if (myButton == null)
+        {
+            myButton = Instantiate(GameFiles.inst.ShapeButton());
+            myButton.transform.SetParent(ShapeManager.inst.GetCanvas().transform);
+        }
+        myButton.transform.localScale = Vector3.one;
+        myButton.GetComponentInChildren<TMP_Text>().text = text;
+        myButton.transform.SetAsLastSibling();
+        myButton.onClick.RemoveAllListeners();
+        myButton.onClick.AddListener(() => onClick());
+        myButton.gameObject.SetActive(true);
+    }
     public void CursedStatus(bool cursed)
     {
         if (cursed == true && !this.IsMainShape()) return;
@@ -127,7 +153,7 @@ public class Shape : MonoBehaviour
         else if (collision.CompareTag("Death Line"))
             deathLineTouched = 0f;
     }
-    public void ScoreShapes(Shape otherShape, string newShape, bool cursed = false)
+    protected void ScoreShapes(Shape otherShape, string newShape, bool cursed = false)
     {
         ShapeManager.inst.AddScore(value, this.transform.position, spriterenderer.color);
         if (otherShape != null)
@@ -146,7 +172,14 @@ public class Shape : MonoBehaviour
         }
         ShapeManager.inst.ReturnShape(this, ReturnType.Combine);
     }
-    public virtual void OnReturn(ReturnType returnType)
+    public void Deactivate(ReturnType returnType)
+    {
+        canInteract = false;
+        if (myButton != null) myButton.gameObject.SetActive(false);
+        this.gameObject.SetActive(false);    
+        OnReturn(returnType);    
+    }
+    protected virtual void OnReturn(ReturnType returnType)
     {
     }
 #endregion

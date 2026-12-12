@@ -42,8 +42,10 @@ public class ShapeManager : MonoBehaviour
 {
 #region Variables
     public static ShapeManager inst;
-    Camera mainCam;
+    [SerializeField] Camera mainCam; public Camera GetCam() => mainCam;
+    [SerializeField] Canvas canvas; public Canvas GetCanvas() => canvas;
     public GameState gameState {get; private set;}
+    public static ColumnDrop dropState {get; private set;}
 
     [Foldout("Audio", true)]
         [SerializeField] AudioClip createSound;
@@ -68,10 +70,10 @@ public class ShapeManager : MonoBehaviour
         [SerializeField] TMP_Text guideText;
         [SerializeField] List<ShapeDisplay> displaysOnScreen;
     [Foldout("Shapes", true)]
-        public static ColumnDrop dropState {get; private set;}
         [SerializeField] List<SpawnColumn> listOfSpawnColumns = new();
         [SerializeField] List<Image> nextImages = new();
         List<Shape> nextShapesToDrop = new();
+        [SerializeField] Image nextShapeVisual;
         float waitForDrop = 0f;
         HashSet<Shape> selectedBonusShapes;
         Dictionary<string, Queue<Shape>> shapeStorage = new();
@@ -100,10 +102,9 @@ public class ShapeManager : MonoBehaviour
     private void Awake()
     {
         inst = this;
-        mainCam = Camera.main;
-
         UnityEngine.Debug.Log($"X: {XSpawnRange()}");
         UnityEngine.Debug.Log($"Y: {YSpawnRange()}");
+        nextShapeVisual.gameObject.SetActive(false);
 
         gravityArrow.transform.localScale = new Vector2(0, 0);
         gravityArrow.transform.localEulerAngles = new Vector3(0, 0, 270);
@@ -196,7 +197,8 @@ public class ShapeManager : MonoBehaviour
                 column.EnableAll();
             dataText.transform.parent.gameObject.SetActive(true);
             
-            FutureShapes();        
+            FutureShapes();
+            nextShapeVisual.gameObject.SetActive(true);
             gameTimer = new Stopwatch();
             gameTimer.Start();
         }
@@ -206,6 +208,7 @@ public class ShapeManager : MonoBehaviour
     private void Update()
     {
         waitForDrop -= Time.deltaTime;
+        nextShapeVisual.transform.position = Input.mousePosition;
         if (dropped == 0) score = 0;
 
         string answer = gameTimer == null ? AutoTranslate.Time("0:00:00") : AutoTranslate.Time(MyExtensions.StopwatchTime(gameTimer));
@@ -283,6 +286,7 @@ public class ShapeManager : MonoBehaviour
         }
         IEnumerator WaitForEnd(string message)
         {
+            nextShapeVisual.gameObject.SetActive(false);
             foreach (Image image in nextImages)
                 image.transform.parent.gameObject.SetActive(false);
             foreach (SpawnColumn column in listOfSpawnColumns)
@@ -311,8 +315,12 @@ public class ShapeManager : MonoBehaviour
             upcomingShapes = upcomingShapes.Shuffle();
             nextShapesToDrop.AddRange(upcomingShapes);
         }
+
         for (int i = 0 ; i<nextImages.Count; i++)
             ApplySprite(nextImages[i], nextShapesToDrop[i], i == 0);
+        
+        ApplySprite(nextShapeVisual, nextShapesToDrop[0], true);
+        nextShapeVisual.SetAlpha(0.7f);
     }
     public Shape GenerateShape(string shape, Vector2 spawn, CreationType creationType, bool cursed = false)
     {
@@ -350,10 +358,7 @@ public class ShapeManager : MonoBehaviour
         allShapesInLevel[shape.GetType().Name].Remove(shape);
         if (returnType == ReturnType.Penalty)
             AudioManager.instance.PlaySound(penalty, 0.3f);
-
-        shape.canInteract = false;
-        shape.gameObject.SetActive(false);
-        shape.OnReturn(returnType);
+        shape.Deactivate(returnType);
     }
     public IEnumerator DropRandomly(List<Type> shapesToSpawn, Vector2 spawn, float xVariance, float yVariance, bool cursed)
     {
@@ -397,6 +402,7 @@ public class ShapeManager : MonoBehaviour
     {
         if (gameState != GameState.GameOver)
         {
+            nextShapeVisual.gameObject.SetActive(false);
             resign.gameObject.SetActive(false);
             gameTimer?.Stop();
             //InputManager.instance.enabled = false;

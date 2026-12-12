@@ -27,7 +27,7 @@ public class GhostStar : Star
     {
         return larger ? new(100, 100) : new(60, 60);
     }
-    public override void OnReturn(ReturnType returnType)
+    protected override void OnReturn(ReturnType returnType)
     {
         EventManager.inst.Unsubscribe<CreatedShape>(OnNewShape);
     }

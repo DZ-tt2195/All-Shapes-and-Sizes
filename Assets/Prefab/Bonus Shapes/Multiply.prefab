@@ -9,11 +9,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5821211941423897215}
+  - component: {fileID: 8043532601303266621}
   - component: {fileID: 5764373290783963824}
   - component: {fileID: 1546749147509526100}
   - component: {fileID: 2553442648022151336}
   - component: {fileID: 7578254332205854326}
-  - component: {fileID: 8043532601303266621}
   m_Layer: 0
   m_Name: Multiply
   m_TagString: Untagged
@@ -37,6 +37,23 @@ Transform:
   - {fileID: 6027967260438180373}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8043532601303266621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 152271814873911713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efc672b9619104f8d87836c6f40a4349, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Multiply
+  spriterenderer: {fileID: 5764373290783963824}
+  dropChance: 1
+  value: 4
+  textBox: {fileID: 6638110015828285167}
+  canInteract: 0
 --- !u!212 &5764373290783963824
 SpriteRenderer:
   serializedVersion: 2
@@ -241,23 +258,6 @@ PolygonCollider2D:
       - {x: 0, y: 0.23}
       - {x: -0.435, y: 0.66}
   m_UseDelaunayMesh: 0
---- !u!114 &8043532601303266621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 152271814873911713}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efc672b9619104f8d87836c6f40a4349, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Multiply
-  spriterenderer: {fileID: 5764373290783963824}
-  dropChance: 1
-  value: 4
-  textBox: {fileID: 6638110015828285167}
-  canInteract: 0
 --- !u!1 &3329414881619113071
 GameObject:
   m_ObjectHideFlags: 0

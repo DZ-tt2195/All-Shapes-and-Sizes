@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GameFiles : MonoBehaviour
 {
     public static GameFiles inst;
-    [SerializeField] List<Shape> mainShapes;
-    [SerializeField] List<Shape> bonusShapes;
+    [SerializeField] List<Shape> mainShapes; public List<Shape> AllMains() => mainShapes;
+    [SerializeField] List<Shape> bonusShapes; public List<Shape> AllBonuses() => bonusShapes;
     [SerializeField] List<Shape> otherShapes;
-    Dictionary<string, Shape> shapeDictionary = new Dictionary<string, Shape>();
+    [SerializeField] Button shapeButton; public Button ShapeButton() => shapeButton;
+    Dictionary<string, Shape> shapeDictionary = new Dictionary<string, Shape>(); public Shape GetShape(string shapeName) => shapeDictionary[shapeName];
+
     void Awake()
     {
         inst = this;
@@ -18,9 +21,6 @@ public class GameFiles : MonoBehaviour
         foreach (Shape shape in otherShapes)
             shapeDictionary.Add(shape.name, shape);
     }
-    public List<Shape> AllMains() => mainShapes;
-    public List<Shape> AllBonuses() => bonusShapes;
-    public Shape GetShape(string shapeName) => shapeDictionary[shapeName];
     public HashSet<Shape> SavedBonusShapes()
     {
         HashSet<Shape> toReturn = new();

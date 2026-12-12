@@ -27,7 +27,7 @@ public class Skull : Shape
                 ShapeManager.inst.ReturnShape(this, ReturnType.Done);
         }        
     }
-    public override void OnReturn(ReturnType returnType)
+    protected override void OnReturn(ReturnType returnType)
     {
         EventManager.inst.Unsubscribe<CreatedShape>(OnNewShape);
     }
