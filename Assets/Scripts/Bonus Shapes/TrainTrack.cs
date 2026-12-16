@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TrainTrack : Shape
@@ -7,13 +9,20 @@ public class TrainTrack : Shape
     {
         return larger ? new(110, 60) : new(70, 40);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void Setup()
     {
-        AudioManager.instance.PlaySound(warpSound, 0.3f);
-        ShapeManager.inst.ReturnShape(this, ReturnType.Done);
+        CreateButton(AutoTranslate.Use_TrainTrack(), TrainTrack);
+        void TrainTrack()
+        {
+            (float leftSpawn, float rightSpawn) = ShapeManager.inst.XSpawnRange();
+            float newXPosition = this.transform.position.x > 0 ? leftSpawn : rightSpawn;
+            
+            List<Shape> toWarp = new(shapesTouchingThis.Values.ToList());
+            foreach (Shape shape in toWarp)
+                shape.PopUp(new(newXPosition, shape.transform.position.y), shape.cursed, false);
 
-        (float leftSpawn, float rightSpawn) = ShapeManager.inst.XSpawnRange();
-        float newXPosition = otherShape.transform.position.x > 0 ? leftSpawn : rightSpawn;
-        otherShape.PopUp(new(newXPosition, otherShape.transform.position.y), otherShape.cursed, false);
+            AudioManager.instance.PlaySound(warpSound, 0.3f);
+            ShapeManager.inst.ReturnShape(this, ReturnType.Done);
+        }
     }
 }

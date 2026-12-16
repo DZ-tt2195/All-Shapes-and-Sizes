@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class New01 : Shape
+public class CrystalBall : Shape
 {
     int step;
     [SerializeField] List<SpriteRenderer> mySprites = new();
@@ -13,7 +12,7 @@ public class New01 : Shape
     }
     public override Vector2 UISize(bool larger)
     {
-        return larger ? new(90, 90) : new(60, 60);
+        return larger ? new(90, 110) : new(65, 75);
     }
     protected override void HitOtherShape(Shape otherShape)
     {

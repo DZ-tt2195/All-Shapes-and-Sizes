@@ -90,13 +90,14 @@ public class Shape : MonoBehaviour
         if (myButton == null)
         {
             myButton = Instantiate(GameFiles.inst.ShapeButton());
-            myButton.transform.SetParent(ShapeManager.inst.GetCanvas().transform);
+            myButton.transform.SetParent(ShapeManager.inst.GetCanvas().transform.Find("Shape Buttons"));
         }
         myButton.transform.localScale = Vector3.one;
         myButton.GetComponentInChildren<TMP_Text>().text = text;
         myButton.transform.SetAsLastSibling();
         myButton.onClick.RemoveAllListeners();
         myButton.onClick.AddListener(() => onClick());
+        myButton.transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position) + new Vector3(0, 50, 0);    
         myButton.gameObject.SetActive(true);
     }
     public void CursedStatus(bool cursed)

@@ -52,7 +52,6 @@ MonoBehaviour:
   dropChance: 1
   value: 0
   textBox: {fileID: 0}
-  canInteract: 0
 --- !u!212 &8509357645769402992
 SpriteRenderer:
   serializedVersion: 2
@@ -124,7 +123,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 1
-  m_Mass: 0.47416502
+  m_Mass: 0.94470006
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -177,7 +176,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4454286, y: 0.6606061}
+    oldSize: {x: 1.9874643, y: 0.9083333}
     newSize: {x: 3.9749286, y: 1.8166666}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -185,16 +184,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.34, y: -0.158125}
-      - {x: 0.34, y: -0.158125}
-      - {x: 0.34, y: -0.32}
-      - {x: 0.74, y: 0}
-      - {x: 0.34, y: 0.32}
-      - {x: 0.34, y: 0.158}
-      - {x: -0.34, y: 0.158}
-      - {x: -0.34, y: 0.32}
-      - {x: -0.75, y: 0}
-      - {x: -0.34, y: -0.32}
+    - - {x: -0.47, y: -0.24}
+      - {x: 0.47, y: -0.24}
+      - {x: 0.47, y: -0.47}
+      - {x: 0.99, y: 0}
+      - {x: 0.47, y: 0.47}
+      - {x: 0.47, y: 0.24}
+      - {x: -0.47, y: 0.25}
+      - {x: -0.47, y: 0.47}
+      - {x: -0.99, y: 0}
+      - {x: -0.47, y: -0.47}
   m_UseDelaunayMesh: 1
 --- !u!60 &8925514296551998099
 PolygonCollider2D:
@@ -234,7 +233,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4454286, y: 0.6606061}
+    oldSize: {x: 1.9874643, y: 0.9083333}
     newSize: {x: 3.9749286, y: 1.8166666}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -242,14 +241,14 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.32, y: -0.18}
-      - {x: 0.32, y: -0.18}
-      - {x: 0.32, y: -0.37}
-      - {x: 0.8, y: 0}
-      - {x: 0.32, y: 0.37}
-      - {x: 0.32, y: 0.18}
-      - {x: -0.32, y: 0.18}
-      - {x: -0.32, y: 0.37}
-      - {x: -0.8, y: 0}
-      - {x: -0.32, y: -0.37}
+    - - {x: -0.44, y: -0.26}
+      - {x: 0.44, y: -0.26}
+      - {x: 0.44, y: -0.5}
+      - {x: 1.05, y: 0}
+      - {x: 0.44, y: 0.5}
+      - {x: 0.44, y: 0.26}
+      - {x: -0.44, y: 0.26}
+      - {x: -0.44, y: 0.5}
+      - {x: -1.05, y: 0}
+      - {x: -0.44, y: -0.5}
   m_UseDelaunayMesh: 1

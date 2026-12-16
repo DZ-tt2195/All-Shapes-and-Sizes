@@ -275,10 +275,9 @@ public class ShapeManager : MonoBehaviour
                 return mainCam.ScreenToWorldPoint(screenPos);
             }
 
-            Shape shape = GenerateShape(nextShapesToDrop[0].GetType().Name, UIToWorld(spawn), CreationType.Drop);
-            nextShapesToDrop.RemoveAt(0);
-            FutureShapes();
-            return shape;
+            Shape nextShape = GetNextShape(true);
+            GenerateShape(nextShape.GetType().Name, UIToWorld(spawn), CreationType.Drop);
+            return nextShape;
         }
         else
         {
@@ -295,6 +294,16 @@ public class ShapeManager : MonoBehaviour
             yield return new WaitForSeconds(2.5f);
             GameOver(message);
         }
+    }
+    public Shape GetNextShape(bool remove)
+    {
+        Shape nextShape = nextShapesToDrop[0];
+        if (remove)
+        {
+            nextShapesToDrop.RemoveAt(0);
+            FutureShapes();
+        }
+        return nextShape;
     }
     void FutureShapes()
     {
