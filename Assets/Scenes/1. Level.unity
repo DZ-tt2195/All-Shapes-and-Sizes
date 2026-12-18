@@ -5456,6 +5456,8 @@ MonoBehaviour:
   mergedCrowns: 0
   combineCrownGameOver: 150
   pv: {fileID: 5700913299117066173, guid: d817be641f2464bdaa47d0a4e0b6d381, type: 3}
+  shapeButton: {fileID: 5878041338136705787, guid: 7beca27699d734268aa95babd277d4cf, type: 3}
+  putShapeButtons: {fileID: 1708729898}
   deathLine: {fileID: 5498579637663083787}
   floor: {fileID: 8420676500706374266}
   ceiling: {fileID: 487544795217005701}

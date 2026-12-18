@@ -8,7 +8,6 @@ public class GameFiles : MonoBehaviour
     [SerializeField] List<Shape> mainShapes; public List<Shape> AllMains() => mainShapes;
     [SerializeField] List<Shape> bonusShapes; public List<Shape> AllBonuses() => bonusShapes;
     [SerializeField] List<Shape> otherShapes;
-    [SerializeField] Button shapeButton; public Button ShapeButton() => shapeButton;
     Dictionary<string, Shape> shapeDictionary = new Dictionary<string, Shape>(); public Shape GetShape(string shapeName) => shapeDictionary[shapeName];
 
     void Awake()

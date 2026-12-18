@@ -71,4 +71,4 @@ Update_5_Text	Hidden optional stuff on the title screen behind the extras button
 Update_6	Oct 22 2026
 Update_6_Text	Added 5 more bonus shapes, and you play with 4 per game \nTweaked the numbers, frequency, art, and hitboxes of some existing shapes \nChest also destroys Circles around it \nBag makes 2 Cursed Circles and Squares instead \nDropped Snowflake and Wall \nAdded a few more sounds
 Update_7	FUTURE
-Update_7_Text	Can clear all selections in the customizer \nRemoved Bombs, changed Cage \nBag and Black Hole award 1 more Cursed Circle \nAdded visual for next shape you're dropping \nSwap ability triggers when you click it
+Update_7_Text	Can clear all selections in the customizer \nRemoved Bombs, changed Cage \nBag and Black Hole award 1 more Cursed Circle \nAdded visual for next shape you're dropping \nSwap and Train Tracks trigger when you click them \nFlashlight creates Circles at the top \nShape textboxes auto-rotate if the shape is upside down

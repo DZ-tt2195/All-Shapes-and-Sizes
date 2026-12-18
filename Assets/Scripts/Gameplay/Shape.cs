@@ -20,8 +20,8 @@ public class Shape : MonoBehaviour
     Color originalShapeColor;
     Color originalFontColor;
     Vector3 originalSize;
-    protected Button myButton {get; private set;}
     protected Dictionary<GameObject, Shape> shapesTouchingThis = new();
+    protected List<Button> myShapeButtons = new();
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -79,26 +79,21 @@ public class Shape : MonoBehaviour
     void Update()
     {
         EveryFrame();
-        if (myButton != null)
-            myButton.transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position)+ new Vector3(0, 50, 0);    
+        for (int i = 0; i<myShapeButtons.Count; i++)
+        {
+            myShapeButtons[i].transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position)+ new Vector3(0, (i+1)*50, 0);
+        }
+        if (textBox != null)
+        {
+            float currentRot = Mathf.DeltaAngle(0, transform.localEulerAngles.z);
+            if (currentRot > -90f && currentRot < 90f)
+                textBox.transform.localEulerAngles = Vector3.zero;
+            else
+                textBox.transform.localEulerAngles = new Vector3(0, 0, 180);
+        }    
     }
     protected virtual void EveryFrame()
     {
-    }
-    protected void CreateButton(string text, Action onClick)
-    {
-        if (myButton == null)
-        {
-            myButton = Instantiate(GameFiles.inst.ShapeButton());
-            myButton.transform.SetParent(ShapeManager.inst.GetCanvas().transform.Find("Shape Buttons"));
-        }
-        myButton.transform.localScale = Vector3.one;
-        myButton.GetComponentInChildren<TMP_Text>().text = text;
-        myButton.transform.SetAsLastSibling();
-        myButton.onClick.RemoveAllListeners();
-        myButton.onClick.AddListener(() => onClick());
-        myButton.transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position) + new Vector3(0, 50, 0);    
-        myButton.gameObject.SetActive(true);
     }
     public void CursedStatus(bool cursed)
     {
@@ -129,6 +124,10 @@ public class Shape : MonoBehaviour
             {
                 Debug.Log($"{this.name} went out of bounds");
                 ShapeManager.inst.ReturnShape(this, ReturnType.Done);
+            }
+            else if (collision.CompareTag("ShapeTrigger"))
+            {
+                EventManager.inst.RunTriggers(new ShapeTouch(this, collision.gameObject));
             }
             else if (IsMainShape() && collision.CompareTag("Death Line"))
             {
@@ -176,7 +175,8 @@ public class Shape : MonoBehaviour
     public void Deactivate(ReturnType returnType)
     {
         canInteract = false;
-        if (myButton != null) myButton.gameObject.SetActive(false);
+        ShapeManager.inst.ReturnShapeButton(myShapeButtons);
+        myShapeButtons.Clear();
         this.gameObject.SetActive(false);    
         OnReturn(returnType);    
     }
@@ -184,4 +184,15 @@ public class Shape : MonoBehaviour
     {
     }
 #endregion
+}
+public class ShapeTouch : CustomEvent
+{
+    public Shape shape;
+    public GameObject obj;
+
+    public ShapeTouch(Shape shape, GameObject obj)
+    {
+        this.shape = shape;
+        this.obj = obj;
+    }
 }

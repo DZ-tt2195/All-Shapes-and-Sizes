@@ -85,6 +85,9 @@ public class ShapeManager : MonoBehaviour
         int dropped;
         [SerializeField] PointsVisual pv;
         Queue<PointsVisual> visualStorage = new();
+        [SerializeField] Button shapeButton;
+        Queue<Button> shapeButtonStorage = new();
+        [SerializeField] Transform putShapeButtons;
     [Foldout("FPS", true)]
         int lastframe = 0;
         int lastupdate = 60;
@@ -407,6 +410,26 @@ public class ShapeManager : MonoBehaviour
         visualStorage.Enqueue(visual);
         visual.gameObject.SetActive(false);
     }
+    public Button NewShapeButton(string text, Action onClick)
+    {
+        Button newButton = (shapeButtonStorage.Count > 0) ? shapeButtonStorage.Dequeue() : Instantiate(shapeButton);
+        newButton.onClick.RemoveAllListeners();
+        newButton.onClick.AddListener(() => onClick());
+        newButton.transform.SetParent(putShapeButtons);
+        newButton.transform.localScale = Vector3.one;
+        newButton.GetComponentInChildren<TMP_Text>().text = text;
+        newButton.transform.SetAsLastSibling();
+        newButton.gameObject.SetActive(true);
+        return newButton;
+    }
+    public void ReturnShapeButton(List<Button> allButtons)
+    {
+        foreach (Button button in allButtons)
+        {
+            shapeButtonStorage.Enqueue(button);
+            button.gameObject.SetActive(false);
+        }
+    }
     public void GameOver(string loseMessage)
     {
         if (gameState != GameState.GameOver)
@@ -471,6 +494,8 @@ public class ShapeManager : MonoBehaviour
         }
         warningText.transform.localScale = maxSize;
     }
+#endregion
+#region Helpers
     public static void ApplySprite(Image image, Shape shape, bool large)
     {
         image.transform.parent.gameObject.SetActive(true);
@@ -480,6 +505,15 @@ public class ShapeManager : MonoBehaviour
     }
     public (float left, float right) XSpawnRange() => (leftWall.position.x + 0.25f, rightWall.position.x - 0.25f);
     public (float lowest, float highest) YSpawnRange() => (floor.position.y + 0.25f, ceiling.position.y - 0.25f);
+    public float DropAtTop()
+    {
+        return dropState switch
+        {
+            ColumnDrop.Top => YSpawnRange().highest,
+            ColumnDrop.Bottom => YSpawnRange().lowest,
+            _ => 0,
+        };
+    }
     public void ChangeGravity(ColumnDrop newState)
     {
         dropState = newState;

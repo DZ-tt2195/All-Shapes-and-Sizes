@@ -209,7 +209,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 15, y: 0.4, z: 1}
+  m_LocalScale: {x: 15, y: 0.35, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2376023154548478381}
@@ -264,7 +264,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.8018868, g: 0.74842775, b: 0, a: 0.4}
+  m_Color: {r: 0.8018868, g: 0.74842775, b: 0, a: 0.5019608}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -372,7 +372,6 @@ MonoBehaviour:
   dropChance: 1
   value: 0
   textBox: {fileID: 3486468399140213883}
-  canInteract: 0
   requirement: 8
 --- !u!212 &7343122696783008674
 SpriteRenderer:

@@ -16,11 +16,9 @@ public class GhostStar : Star
         if (info.newShape != this && info.type == CreationType.Drop)
         {
             disappearOn--;
-            this.textBox.text = $"{disappearOn}";
+            textBox.text = disappearOn.ToString();
             if (disappearOn == 0)
-            {
                 ShapeManager.inst.ReturnShape(this, ReturnType.Penalty);    
-            }
         }
     }
     public override Vector2 UISize(bool larger)

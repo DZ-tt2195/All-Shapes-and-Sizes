@@ -53,7 +53,6 @@ MonoBehaviour:
   dropChance: 8
   value: 1
   textBox: {fileID: 8201832970920827437}
-  canInteract: 0
 --- !u!212 &2140141328006623770
 SpriteRenderer:
   serializedVersion: 2

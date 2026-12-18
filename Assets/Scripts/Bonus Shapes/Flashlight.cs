@@ -18,10 +18,7 @@ public class Flashlight : Shape
             var (left, right) = ShapeManager.inst.XSpawnRange();
             float gap = 0.5f;
             for (float i = left+gap; i<=right-gap; i+=(gap*2))
-            {
-                //Debug.Log($"{i}");
-                ShapeManager.inst.GenerateShape(typeof(Circle).Name, new Vector2(i, this.transform.position.y), CreationType.Special);
-            }
+                ShapeManager.inst.GenerateShape(typeof(Circle).Name, new Vector2(i, ShapeManager.inst.DropAtTop()), CreationType.Special);
         }
     }
 }

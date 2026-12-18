@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  m_Color: {r: 0, g: 0.075122006, b: 0.3773585, a: 0.8}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.5019608}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -362,7 +362,6 @@ MonoBehaviour:
   dropChance: 1
   value: 0
   textBox: {fileID: 895411106731467697}
-  canInteract: 0
   maxUpgrade: 7
 --- !u!212 &7114192618711591308
 SpriteRenderer:

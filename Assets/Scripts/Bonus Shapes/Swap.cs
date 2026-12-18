@@ -9,7 +9,7 @@ public class Swap : Shape
     }
     protected override void Setup()
     {
-        CreateButton(AutoTranslate.Use_Swap(), Swap);
+        myShapeButtons.Add(ShapeManager.inst.NewShapeButton(AutoTranslate.Use_Swap(), Swap));
         void Swap()
         {
             HashSet<Shape> currentArrows = ShapeManager.inst.GetExistingShapes()[typeof(Arrow).Name];

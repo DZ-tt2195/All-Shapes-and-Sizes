@@ -11,7 +11,7 @@ public class TrainTrack : Shape
     }
     protected override void Setup()
     {
-        CreateButton(AutoTranslate.Use_TrainTrack(), TrainTrack);
+        myShapeButtons.Add(ShapeManager.inst.NewShapeButton(AutoTranslate.Use_TrainTrack(), TrainTrack));
         void TrainTrack()
         {
             (float leftSpawn, float rightSpawn) = ShapeManager.inst.XSpawnRange();
