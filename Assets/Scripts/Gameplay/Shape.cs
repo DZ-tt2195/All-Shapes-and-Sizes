@@ -81,7 +81,7 @@ public class Shape : MonoBehaviour
         EveryFrame();
         for (int i = 0; i<myShapeButtons.Count; i++)
         {
-            myShapeButtons[i].transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position)+ new Vector3(0, (i+1)*50, 0);
+            myShapeButtons[i].transform.position = ShapeManager.inst.GetCam().WorldToScreenPoint(this.transform.position) + new Vector3(0, 100+(i*50), 0);
         }
         if (textBox != null)
         {
@@ -175,9 +175,10 @@ public class Shape : MonoBehaviour
     public void Deactivate(ReturnType returnType)
     {
         canInteract = false;
-        ShapeManager.inst.ReturnShapeButton(myShapeButtons);
-        myShapeButtons.Clear();
-        this.gameObject.SetActive(false);    
+        for (int i = 0; i<myShapeButtons.Count; i++)
+            ShapeManager.inst.ReturnShapeButton(myShapeButtons[i]);
+        this.gameObject.SetActive(false);
+        myShapeButtons.Clear();  
         OnReturn(returnType);    
     }
     protected virtual void OnReturn(ReturnType returnType)

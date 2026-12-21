@@ -422,13 +422,10 @@ public class ShapeManager : MonoBehaviour
         newButton.gameObject.SetActive(true);
         return newButton;
     }
-    public void ReturnShapeButton(List<Button> allButtons)
+    public void ReturnShapeButton(Button button)
     {
-        foreach (Button button in allButtons)
-        {
-            shapeButtonStorage.Enqueue(button);
-            button.gameObject.SetActive(false);
-        }
+        shapeButtonStorage.Enqueue(button);
+        button.gameObject.SetActive(false);
     }
     public void GameOver(string loseMessage)
     {
@@ -498,6 +495,7 @@ public class ShapeManager : MonoBehaviour
 #region Helpers
     public static void ApplySprite(Image image, Shape shape, bool large)
     {
+        image.gameObject.SetActive(true);
         image.transform.parent.gameObject.SetActive(true);
         image.sprite = shape.GetSpriteRenderer.sprite;
         image.color = shape.GetSpriteRenderer.color;
