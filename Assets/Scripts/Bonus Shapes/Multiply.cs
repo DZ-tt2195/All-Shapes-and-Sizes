@@ -6,7 +6,7 @@ public class Multiply : Shape
     {
         return larger ? new(100, 100) : new(60, 60);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Multiply)
             ScoreShapes(otherShape, typeof(Star).Name);

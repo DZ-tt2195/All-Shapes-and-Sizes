@@ -6,7 +6,7 @@ public class Mirror : Shape
     {
         return larger ? new(55, 90) : new(50, 80);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape.IsMainShape())
         {

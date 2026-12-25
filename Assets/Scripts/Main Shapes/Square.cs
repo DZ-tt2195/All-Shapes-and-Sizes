@@ -6,7 +6,7 @@ public class Square : Shape
     {
         return larger ? new(65, 65) : new(50, 50);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Square)
             ScoreShapes(otherShape, typeof(Arrow).Name);

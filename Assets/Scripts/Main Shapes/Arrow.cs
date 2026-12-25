@@ -6,7 +6,7 @@ public class Arrow : Shape
     {
         return larger ? new(100, 100) : new(70, 70);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Arrow)
             ScoreShapes(otherShape, typeof(Diamond).Name);

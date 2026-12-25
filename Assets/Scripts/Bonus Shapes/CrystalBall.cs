@@ -14,7 +14,7 @@ public class CrystalBall : Shape
     {
         return larger ? new(90, 110) : new(65, 75);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Arrow && this.step == 0)
         {

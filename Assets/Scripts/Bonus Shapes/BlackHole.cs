@@ -16,7 +16,7 @@ public class BlackHole : Shape
     {
         return larger ? new(90, 90) : new(60, 60);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Circle)
         {

@@ -1,0 +1,14 @@
+using UnityEngine;
+
+public class Gear : Shape
+{
+    public override Vector2 UISize(bool larger)
+    {
+        return larger ? new(50, 50) : new(40, 40);
+    }
+    protected override void InContact(Shape otherShape)
+    {
+        if (otherShape is Circle)
+            ScoreShapes(otherShape, typeof(Arrow).Name);
+    }
+}

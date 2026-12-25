@@ -7,7 +7,7 @@ public class Swap : Shape
     {
         return larger ? new(110, 60) : new(65, 40);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         HashSet<Shape> currentArrows = ShapeManager.inst.GetExistingShapes()[typeof(Arrow).Name];
         List<Vector2> arrowPositions = new();

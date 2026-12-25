@@ -9,6 +9,7 @@ TagManager:
   - Right Wall
   - Out of Bounds
   - ShapeTrigger
+  - Shape
   layers:
   - Default
   - TransparentFX

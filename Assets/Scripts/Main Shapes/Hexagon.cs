@@ -6,7 +6,7 @@ public class Hexagon : Shape
     {
         return larger ? new(80, 80) : new(50, 50);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Hexagon)
             ScoreShapes(otherShape, typeof(Heart).Name);

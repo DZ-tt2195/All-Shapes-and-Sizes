@@ -16,7 +16,7 @@ public class Chest : Shape
     {
         return larger ? new(100, 85) : new(60, 50);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Square)
         {

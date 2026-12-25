@@ -6,7 +6,7 @@ public class Crown : Shape
     {
         return larger ? new(105, 90) : new (70, 60);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Crown)
         {

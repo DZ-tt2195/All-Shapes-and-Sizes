@@ -253,7 +253,6 @@ MonoBehaviour:
   dropChance: 0
   value: 5
   textBox: {fileID: 4767020305438834426}
-  canInteract: 0
 --- !u!1 &7222264797831278916
 GameObject:
   m_ObjectHideFlags: 0

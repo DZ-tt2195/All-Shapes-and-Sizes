@@ -6,7 +6,7 @@ public class Circle : Shape
     {
         return larger ? new(50, 50) : new(40, 40);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         if (otherShape is Circle)
             ScoreShapes(otherShape, typeof(Square).Name);

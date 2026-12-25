@@ -7,7 +7,7 @@ public class Phoenix : Shape
     {
         return larger ? new(110, 80) : new(70, 60);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         HashSet<Shape> allCopies = ShapeManager.inst.GetExistingShapes()[otherShape.GetType().Name];
         foreach (Shape next in new HashSet<Shape>(allCopies))

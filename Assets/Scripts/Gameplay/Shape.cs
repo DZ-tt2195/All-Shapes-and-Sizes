@@ -24,12 +24,8 @@ public class Shape : MonoBehaviour
     protected List<Button> myShapeButtons = new();
     private void Awake()
     {
+        this.tag = "Shape";
         rb = GetComponent<Rigidbody2D>();
-        rb.gravityScale = 2.75f;
-        rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
-        rb.angularDamping = 2;
-        rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
-        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         originalSize = transform.localScale;
         originalShapeColor = spriterenderer.color;
         if (textBox != null) originalFontColor = textBox.color;
@@ -46,6 +42,11 @@ public class Shape : MonoBehaviour
         CursedStatus(cursed);
         canInteract = false;
         rb.constraints = RigidbodyConstraints2D.None;
+        rb.gravityScale = 2.75f;
+        rb.sleepMode = RigidbodySleepMode2D.NeverSleep;
+        rb.angularDamping = 2;
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
         shapesTouchingThis = new();
         this.transform.position = start;
         this.transform.localEulerAngles = Vector3.zero;
@@ -75,7 +76,7 @@ public class Shape : MonoBehaviour
     }
     public virtual string MyText() => Translator.inst.Translate(this.name);
     #endregion
-#region Gameplay
+#region Gameplay 
     void Update()
     {
         EveryFrame();
@@ -100,8 +101,7 @@ public class Shape : MonoBehaviour
         if (cursed == true && !this.IsMainShape()) return;
         this.cursed = cursed;
         this.spriterenderer.color = cursed ? Color.black : originalShapeColor;
-        if (textBox != null)
-            textBox.color = cursed ? Color.white : originalFontColor;
+        if (textBox != null) textBox.color = cursed ? Color.white : originalFontColor;
     }
     void OnTriggerEnter2D(Collider2D collision)
     {
@@ -111,12 +111,16 @@ public class Shape : MonoBehaviour
     void OnTriggerStay2D(Collider2D collision)
     {
         if (!this.canInteract) return;
+
+        if (collision.CompareTag("Shape") && !shapesTouchingThis.ContainsKey(collision.gameObject) && collision.TryGetComponent(out Shape shape))
+            shapesTouchingThis.Add(collision.gameObject, shape);
+
         if (shapesTouchingThis.ContainsKey(collision.gameObject))
         {
             Shape otherShape = shapesTouchingThis[collision.gameObject];
             if (!otherShape.canInteract) return;
             if (this.cursed && otherShape.cursed) return;
-            HitOtherShape(otherShape);
+            InContact(otherShape);
         }
         else
         {
@@ -129,7 +133,7 @@ public class Shape : MonoBehaviour
             {
                 EventManager.inst.RunTriggers(new ShapeTouch(this, collision.gameObject));
             }
-            else if (IsMainShape() && collision.CompareTag("Death Line"))
+            else if (this.IsMainShape() && collision.CompareTag("Death Line"))
             {
                 if (deathLineTouched < 5f)
                 {
@@ -143,15 +147,22 @@ public class Shape : MonoBehaviour
             }
         }
     }
-    protected virtual void HitOtherShape(Shape otherShape)
+    protected virtual void InContact(Shape otherShape)
     {
     }
     void OnTriggerExit2D(Collider2D collision)
     {
         if (shapesTouchingThis.ContainsKey(collision.gameObject))
+        {
+            Shape thatShape = shapesTouchingThis[collision.gameObject];
             shapesTouchingThis.Remove(collision.gameObject);
+            OutOfContact(thatShape);
+        }
         else if (collision.CompareTag("Death Line"))
             deathLineTouched = 0f;
+    }
+    protected virtual void OutOfContact(Shape otherShape)
+    {
     }
     protected void ScoreShapes(Shape otherShape, string newShape, bool cursed = false)
     {

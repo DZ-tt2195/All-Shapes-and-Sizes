@@ -12,7 +12,7 @@ public class Bag : Shape
     {
         return larger ? new(70, 90) : new(50, 60);
     }
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         List<Type> toDrop = new();
         for (int i = 0; i<spawnCircle; i++)

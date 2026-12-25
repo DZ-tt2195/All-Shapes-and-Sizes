@@ -10,7 +10,7 @@ public class Cage : Shape
         return larger ? new(90, 75) : new(60, 50);
     }
     public override string MyText() => AutoTranslate.Cage(requirement.ToString());
-    protected override void HitOtherShape(Shape otherShape)
+    protected override void InContact(Shape otherShape)
     {
         ShapeManager.inst.ReturnShape(this, ReturnType.Done);
         List<Type> toDrop = new();

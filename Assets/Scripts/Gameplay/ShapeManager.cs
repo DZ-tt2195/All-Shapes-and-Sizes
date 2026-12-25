@@ -366,11 +366,14 @@ public class ShapeManager : MonoBehaviour
     }
     public void ReturnShape(Shape shape, ReturnType returnType)
     {
-        shapeStorage[shape.GetType().Name].Enqueue(shape);
-        allShapesInLevel[shape.GetType().Name].Remove(shape);
-        if (returnType == ReturnType.Penalty)
-            AudioManager.instance.PlaySound(penalty, 0.3f);
-        shape.Deactivate(returnType);
+        if (shape.gameObject.activeInHierarchy)
+        {
+            shapeStorage[shape.GetType().Name].Enqueue(shape);
+            allShapesInLevel[shape.GetType().Name].Remove(shape);
+            if (returnType == ReturnType.Penalty)
+                AudioManager.instance.PlaySound(penalty, 0.3f);
+            shape.Deactivate(returnType);
+        }
     }
     public IEnumerator DropRandomly(List<Type> shapesToSpawn, Vector2 spawn, float xVariance, float yVariance, bool cursed)
     {
